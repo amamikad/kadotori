@@ -1,0 +1,15 @@
+{
+  "name": "Nani風 文章リライト",
+  "short_name": "Naniリライト",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

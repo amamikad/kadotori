@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nani風 文章リライト</title>
+    <meta
+      name="description"
+      content="日本語の文章を誤解・反感を生みにくい表現へ整えるローカル完結の無料MVP"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="privacy-banner" class="privacy-banner hidden" role="status">
+      <p>このアプリは端末内で処理します（外部送信しません）。</p>
+      <button id="privacy-close" type="button">OK</button>
+    </div>
+
+    <header class="app-header">
+      <h1>Nani風 文章リライト</h1>
+      <p class="privacy-inline">端末内のみで処理し、外部送信しません。</p>
+    </header>
+
+    <main id="app-layout" class="app-layout">
+      <aside id="history-column" class="card history-column">
+        <div class="card-head">
+          <h2>履歴</h2>
+          <label class="toggle">
+            <input id="history-toggle" type="checkbox" checked />
+            <span>保存ON</span>
+          </label>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty" class="subtle">まだ履歴はありません。</p>
+      </aside>
+
+      <section class="card input-column">
+        <div class="card-head">
+          <h2>入力</h2>
+          <p id="remaining-count" class="counter"></p>
+        </div>
+        <label for="source-text" class="sr-only">入力文章</label>
+        <textarea
+          id="source-text"
+          maxlength="2000"
+          placeholder="整えたい日本語文章を入力してください"
+        ></textarea>
+        <div class="input-foot">
+          <p id="char-count" class="counter">0 / 2000</p>
+          <div class="actions">
+            <button id="clear-btn" type="button" class="ghost">クリア</button>
+            <button id="rewrite-btn" type="button">整える</button>
+          </div>
+        </div>
+        <p id="input-error" class="error"></p>
+      </section>
+
+      <section class="card output-column">
+        <div class="card-head output-head">
+          <h2>出力</h2>
+          <button id="copy-btn" type="button" class="ghost hidden">Copy</button>
+        </div>
+
+        <div id="tone-tabs" class="tone-tabs hidden" role="tablist" aria-label="トーン選択">
+          <button class="tone-tab active" data-tone="standard" role="tab" aria-selected="true">標準</button>
+          <button class="tone-tab" data-tone="formal" role="tab" aria-selected="false">硬め</button>
+          <button class="tone-tab" data-tone="casual" role="tab" aria-selected="false">カジュアル</button>
+        </div>
+
+        <div id="output-state" class="output-state">
+          <p>入力して「整える」を押すと、ここに結果が表示されます。</p>
+        </div>
+
+        <div id="loading-state" class="loading hidden" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>チェック中…</span>
+        </div>
+
+        <div id="error-state" class="hidden">
+          <p>処理に失敗しました。</p>
+          <button id="retry-btn" type="button">もう一度試す</button>
+        </div>
+
+        <div id="result-wrap" class="hidden">
+          <p id="rewritten-text" class="rewritten-text"></p>
+          <div id="label-chips" class="label-chips"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
